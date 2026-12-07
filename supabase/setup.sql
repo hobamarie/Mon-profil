@@ -18,6 +18,9 @@ create table if not exists public.messages (
   photo_path  text
 );
 alter table public.messages enable row level security;
+-- Droits de base (les projets récents ne les donnent plus par défaut)
+grant insert on public.messages to anon, authenticated;
+grant select on public.messages to authenticated;
 
 -- Limite de 25 messages + fermeture à l'ouverture
 create or replace function public.verifier_message() returns trigger

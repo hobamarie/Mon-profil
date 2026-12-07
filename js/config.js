@@ -18,5 +18,5 @@ export const CONFIG = {
   OUVERTURE: "2026-12-27T00:00:00Z",
 
   SUPABASE_URL: "https://vdhbcrsjbdesdercausz.supabase.co",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_ANON_KEY: "sb_publishable_67nsf4ZWn3iZqZraBUKqNw_wFeWjiVr",
 };
