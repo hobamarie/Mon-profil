@@ -17,6 +17,6 @@ export const CONFIG = {
   // ⚠️ Doit être identique à la date dans supabase/setup.sql
   OUVERTURE: "2026-12-27T00:00:00Z",
 
-  SUPABASE_URL: "",
+  SUPABASE_URL: "https://vdhbcrsjbdesdercausz.supabase.co",
   SUPABASE_ANON_KEY: "",
 };
