@@ -12,7 +12,7 @@ Tant que Supabase n'est pas configuré, le site tourne en **mode démo** (messag
 ### 1. Créer la base de données (Supabase)
 1. Créer un compte sur [supabase.com](https://supabase.com) puis un **nouveau projet**.
 2. Ouvrir **SQL Editor**, coller le contenu de [`supabase/setup.sql`](supabase/setup.sql).
-3. Dans ce texte, remplacer **les deux** `TON_EMAIL@exemple.com` par mon adresse e-mail, puis cliquer **Run**.
+3. Cliquer **Run** (mon e-mail est déjà dans le fichier).
 4. Dans **Project Settings › API**, copier l'**URL du projet** et la clé **anon public**.
 
 ### 2. Brancher le site

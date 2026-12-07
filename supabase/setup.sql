@@ -1,7 +1,6 @@
 -- ═══════════════════════════════════════════════════════════════
 --  Plateforme d'anniversaire — à coller dans Supabase › SQL Editor
---  AVANT d'exécuter, remplace les DEUX occurrences de
---  'TON_EMAIL@exemple.com' par ton adresse e-mail.
+--  Ton e-mail est déjà rempli : copie tout et clique sur Run.
 -- ═══════════════════════════════════════════════════════════════
 
 -- Moment d'ouverture (26 décembre à minuit = 27/12 00:00).
@@ -42,7 +41,7 @@ create policy "deposer" on public.messages for insert to anon, authenticated wit
 -- …mais seule toi peux les lire, et seulement après l'ouverture.
 drop policy if exists "lire" on public.messages;
 create policy "lire" on public.messages for select to authenticated
-  using ((auth.jwt() ->> 'email') = 'TON_EMAIL@exemple.com' and now() >= date_ouverture());
+  using ((auth.jwt() ->> 'email') = 'mariehoba01@gmail.com' and now() >= date_ouverture());
 
 -- Compteur public (le nombre, jamais le contenu)
 create or replace function public.nombre_messages() returns int
@@ -62,5 +61,5 @@ create policy "deposer photo" on storage.objects for insert to anon, authenticat
 drop policy if exists "lire photo" on storage.objects;
 create policy "lire photo" on storage.objects for select to authenticated
   using (bucket_id = 'souvenirs'
-         and (auth.jwt() ->> 'email') = 'TON_EMAIL@exemple.com'
+         and (auth.jwt() ->> 'email') = 'mariehoba01@gmail.com'
          and now() >= public.date_ouverture());
