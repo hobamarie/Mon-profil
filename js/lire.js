@@ -26,7 +26,7 @@ async function demarrer() {
       const n = await nombreMessages();
       $("attente-texte").innerHTML =
         `<strong>${n}</strong> enveloppe${n > 1 ? "s t'attendent" : " t'attend"}, bien scellée${n > 1 ? "s" : ""}. ` +
-        `Reviens le 26 décembre à minuit 🕛`;
+        `Reviens le 26 décembre à 00h00 🕛`;
     } catch { /* pas grave */ }
     return;
   }

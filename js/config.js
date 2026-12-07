@@ -11,11 +11,11 @@ export const CONFIG = {
   // Nombre maximum de messages acceptés
   MAX_MESSAGES: 25,
 
-  // Moment où les messages s'ouvrent : le 26 décembre à minuit,
-  // c'est-à-dire le 27 décembre à 00:00.
-  // « Z » = heure GMT (Abidjan, Accra, Dakar…). Pour Paris en hiver : "2026-12-27T00:00:00+01:00"
+  // Moment où les messages s'ouvrent : le 26 décembre à 00:00,
+  // jour de l'anniversaire (nuit du 25 au 26).
+  // « Z » = heure GMT (Abidjan, Accra, Dakar…). Pour Paris en hiver : "2026-12-26T00:00:00+01:00"
   // ⚠️ Doit être identique à la date dans supabase/setup.sql
-  OUVERTURE: "2026-12-27T00:00:00Z",
+  OUVERTURE: "2026-12-26T00:00:00Z",
 
   SUPABASE_URL: "https://vdhbcrsjbdesdercausz.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_67nsf4ZWn3iZqZraBUKqNw_wFeWjiVr",

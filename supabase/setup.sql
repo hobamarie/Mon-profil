@@ -3,10 +3,10 @@
 --  Ton e-mail est déjà rempli : copie tout et clique sur Run.
 -- ═══════════════════════════════════════════════════════════════
 
--- Moment d'ouverture (26 décembre à minuit = 27/12 00:00).
--- +00 = heure GMT. Paris en hiver : '2026-12-27 00:00:00+01'
+-- Moment d'ouverture : 26 décembre à 00:00 (nuit du 25 au 26).
+-- +00 = heure GMT. Paris en hiver : '2026-12-26 00:00:00+01'
 create or replace function public.date_ouverture() returns timestamptz
-language sql immutable as $$ select timestamptz '2026-12-27 00:00:00+00' $$;
+language sql stable as $$ select timestamptz '2026-12-26 00:00:00+00' $$;
 
 -- ── Table des messages ─────────────────────────────────────────
 create table if not exists public.messages (

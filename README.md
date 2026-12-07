@@ -1,6 +1,6 @@
 # 💌 25 mots pour mes 25 ans
 
-Une petite plateforme d'anniversaire : mes proches me laissent un message (signé ou anonyme) et une photo-souvenir. **25 messages maximum**, et tout reste scellé jusqu'au **26 décembre à minuit** (27/12 à 00:00).
+Une petite plateforme d'anniversaire : mes proches me laissent un message (signé ou anonyme) et une photo-souvenir. **25 messages maximum**, et tout reste scellé jusqu'au **26 décembre à 00:00** (heure GMT), le jour de mon anniversaire.
 
 - `index.html` : la page à partager à mes proches pour écrire.
 - `lire.html` : ma page à moi, pour ouvrir les enveloppes une à une (connexion par lien magique envoyé par e-mail).
