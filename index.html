@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25 mots pour ses 25 ans 💌</title>
+  <meta name="description" content="Laisse un message, signé ou anonyme, et une photo-souvenir pour ses 25 ans. Tout s'ouvre le 26 décembre à minuit.">
+  <meta property="og:title" content="25 mots pour ses 25 ans 💌">
+  <meta property="og:description" content="Laisse-lui un message et un souvenir. Tout s'ouvre le 26 décembre à minuit.">
+  <meta property="og:image" content="assets/photos/03.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bandeau-demo" id="bandeau-demo" hidden>Mode démo : les messages restent dans ce navigateur. Configure Supabase (voir README) pour la vraie version.</div>
+
+  <header class="hero">
+    <p class="surtitre">27 décembre · minuit</p>
+    <h1><span id="prenom">Marie</span> a <span class="age" id="age">25</span> ans</h1>
+    <p class="sous">25 messages, 25 souvenirs. Glisse-lui un mot — signé ou anonyme — et une photo qui te fait penser à elle. Tout restera scellé jusqu'au 26 décembre à minuit.</p>
+
+    <div class="polaroids" aria-hidden="true">
+      <div class="polaroid" style="--r:-9deg;--y:18px"><img src="assets/photos/02.jpg" alt=""></div>
+      <div class="polaroid" style="--r:5deg;--y:4px"><img src="assets/photos/06.jpg" alt=""></div>
+      <div class="polaroid" style="--r:-3deg;--y:-8px"><img src="assets/photos/03.jpg" alt=""></div>
+      <div class="polaroid" style="--r:7deg;--y:-2px"><img src="assets/photos/04.jpg" alt=""></div>
+      <div class="polaroid" style="--r:-6deg;--y:10px"><img src="assets/photos/08.jpg" alt=""></div>
+      <div class="polaroid" style="--r:9deg;--y:20px"><img src="assets/photos/10.jpg" alt=""></div>
+    </div>
+
+    <div class="rebours" id="rebours" aria-label="Temps avant l'ouverture"></div>
+  </header>
+
+  <main>
+    <section class="carte" id="carte-form">
+      <div class="jauge">
+        <div class="bougies" id="bougies" aria-hidden="true"></div>
+        <p id="jauge-texte">Chargement…</p>
+      </div>
+
+      <div id="zone-form">
+        <h2>Ton mot pour elle</h2>
+        <p class="intro">Un souvenir, une déclaration, un fou rire, un vœu pour ses 25 ans… Elle le lira à minuit.</p>
+
+        <form id="form" novalidate>
+          <label class="titre" for="message">Ton message</label>
+          <textarea id="message" maxlength="4000" required placeholder="Joyeux anniversaire ! Je me souviens de…"></textarea>
+          <div class="compteur"><span id="nb-car">0</span> / 4000</div>
+
+          <label class="titre">Une photo d'elle ou de vous <small>(facultatif)</small></label>
+          <label class="depot" id="depot" for="photo">
+            <span class="icone">📸</span>
+            <span><strong>Choisis une photo</strong> ou glisse-la ici</span>
+            <small>Ton meilleur souvenir avec elle</small>
+          </label>
+          <input type="file" id="photo" accept="image/*" hidden>
+          <div class="apercu" id="apercu">
+            <img id="apercu-img" alt="Aperçu de ta photo">
+            <button type="button" id="retirer">Retirer</button>
+          </div>
+
+          <div id="bloc-legende" hidden>
+            <label class="titre" for="legende">Le souvenir derrière cette photo <small>(facultatif)</small></label>
+            <input type="text" id="legende" maxlength="300" placeholder="Ce jour-là aux chutes, tu as glissé dans la pirogue…">
+          </div>
+
+          <label class="titre">Signer ?</label>
+          <div class="signature" role="radiogroup">
+            <label class="choix"><input type="radio" name="signe" value="oui" checked><span>✍️ Je signe</span></label>
+            <label class="choix"><input type="radio" name="signe" value="non"><span>🎭 Anonyme</span></label>
+          </div>
+          <div id="bloc-nom">
+            <input type="text" id="auteur" maxlength="80" placeholder="Ton prénom ou ton surnom" aria-label="Ton prénom">
+          </div>
+
+          <div class="erreur" id="erreur" role="alert"></div>
+          <button class="bouton" type="submit" id="envoyer">Glisser mon message 💌</button>
+        </form>
+      </div>
+
+      <div class="etat" id="etat-merci" hidden>
+        <div class="grand">💌</div>
+        <h2>Message scellé !</h2>
+        <p>Merci du fond du cœur. Ton mot est bien rangé dans son enveloppe et elle l'ouvrira le 26 décembre à minuit.</p>
+      </div>
+      <div class="etat" id="etat-complet" hidden>
+        <div class="grand">🎂</div>
+        <h2>Les 25 enveloppes sont pleines</h2>
+        <p>Toutes les places ont été prises — tu n'as plus qu'à lui souhaiter de vive voix !</p>
+      </div>
+      <div class="etat" id="etat-ferme" hidden>
+        <div class="grand">🥂</div>
+        <h2>C'est l'heure !</h2>
+        <p>Les enveloppes sont ouvertes : c'est son anniversaire. Il est trop tard pour écrire ici, mais pas pour l'appeler.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Les messages ne sont visibles que par elle, et seulement après minuit.</footer>
+
+  <script type="module" src="js/ecrire.js"></script>
+</body>
+</html>

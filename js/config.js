@@ -1,0 +1,22 @@
+// ─────────────────────────────────────────────────────────────
+//  Réglages de la plateforme d'anniversaire
+//  Remplis SUPABASE_URL et SUPABASE_ANON_KEY (voir README.md).
+//  Tant qu'ils sont vides, le site tourne en « mode démo »
+//  (les messages restent seulement dans ton navigateur).
+// ─────────────────────────────────────────────────────────────
+export const CONFIG = {
+  PRENOM: "Marie",
+  AGE: 25,
+
+  // Nombre maximum de messages acceptés
+  MAX_MESSAGES: 25,
+
+  // Moment où les messages s'ouvrent : le 26 décembre à minuit,
+  // c'est-à-dire le 27 décembre à 00:00.
+  // « Z » = heure GMT (Abidjan, Accra, Dakar…). Pour Paris en hiver : "2026-12-27T00:00:00+01:00"
+  // ⚠️ Doit être identique à la date dans supabase/setup.sql
+  OUVERTURE: "2026-12-27T00:00:00Z",
+
+  SUPABASE_URL: "",
+  SUPABASE_ANON_KEY: "",
+};

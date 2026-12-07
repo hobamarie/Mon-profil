@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tes 25 enveloppes 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bandeau-demo" id="bandeau-demo" hidden>Mode démo — ajoute <code>?ouvert</code> à l'adresse pour simuler minuit.</div>
+
+  <header class="hero" style="padding-bottom:110px">
+    <p class="surtitre">Rien que pour toi</p>
+    <h1>Joyeux anniversaire, <span id="prenom">Marie</span></h1>
+    <div class="rebours" id="rebours"></div>
+  </header>
+
+  <main>
+    <!-- Connexion -->
+    <section class="carte" id="vue-connexion" hidden>
+      <h2>C'est bien toi ?</h2>
+      <p class="intro">Entre ton adresse e-mail : tu recevras un lien magique pour ouvrir ta boîte aux lettres.</p>
+      <form id="form-connexion">
+        <input type="email" id="email" required placeholder="ton@email.com" autocomplete="email" aria-label="Ton e-mail">
+        <div class="erreur" id="erreur-connexion" role="alert"></div>
+        <button class="bouton" type="submit" id="btn-connexion">Recevoir mon lien ✨</button>
+      </form>
+      <p class="intro" id="lien-envoye" hidden style="margin-top:18px">📬 C'est envoyé ! Ouvre l'e-mail sur cet appareil et clique sur le lien.</p>
+    </section>
+
+    <!-- Avant minuit -->
+    <section class="carte etat" id="vue-attente" hidden>
+      <div class="grand">🤫</div>
+      <h2>Pas encore…</h2>
+      <p id="attente-texte">Tes enveloppes sont scellées jusqu'au 26 décembre à minuit.</p>
+    </section>
+
+    <!-- Après minuit -->
+    <section class="carte" id="vue-lettres" hidden>
+      <h2>Tes enveloppes</h2>
+      <p class="intro" id="lettres-intro"></p>
+      <div class="enveloppes" id="enveloppes"></div>
+    </section>
+
+    <p style="text-align:center;margin-top:22px" id="zone-deco" hidden>
+      <a href="#" id="deconnexion">Se déconnecter</a>
+    </p>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Message">
+    <article class="lettre">
+      <div class="num" id="l-num"></div>
+      <div class="texte" id="l-texte"></div>
+      <figure id="l-figure" hidden>
+        <img id="l-img" alt="Photo-souvenir">
+        <figcaption id="l-legende"></figcaption>
+      </figure>
+      <div class="signe" id="l-signe"></div>
+      <div class="actions">
+        <button class="bouton secondaire" id="l-fermer">Fermer</button>
+        <button class="bouton" id="l-suivant">Suivante →</button>
+      </div>
+    </article>
+  </div>
+
+  <script type="module" src="js/lire.js"></script>
+</body>
+</html>
