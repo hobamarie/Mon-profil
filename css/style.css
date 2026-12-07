@@ -150,8 +150,7 @@ textarea:focus, input:focus { outline: none; border-color: var(--rose); box-shad
 }
 .choix input:checked + span { border-color: var(--bordeaux); background: #fcf1f3; color: var(--bordeaux); font-weight: 500; }
 .choix input:focus-visible + span { box-shadow: 0 0 0 4px rgba(232,165,180,.35); }
-#bloc-nom { margin-top: 10px; }
-#bloc-nom[hidden] { display: none; }
+.compteur.ok { color: #2e7d4f; font-weight: 500; }
 
 .bouton {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;

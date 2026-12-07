@@ -12,8 +12,8 @@ language sql stable as $$ select timestamptz '2026-12-26 00:00:00+00' $$;
 create table if not exists public.messages (
   id          uuid primary key default gen_random_uuid(),
   created_at  timestamptz not null default now(),
-  auteur      text check (auteur is null or char_length(auteur) <= 80),   -- null = anonyme
-  message     text not null check (char_length(message) between 1 and 4000),
+  auteur      text not null check (char_length(trim(auteur)) between 1 and 80),
+  message     text not null check (char_length(trim(message)) between 100 and 4000),
   legende     text check (legende is null or char_length(legende) <= 300),
   photo_path  text
 );

@@ -41,11 +41,15 @@ async function rafraichir() {
 await rafraichir();
 
 // Compteur de caractères
-$("message").addEventListener("input", () => ($("nb-car").textContent = $("message").value.length));
-
-// Signature / anonyme
-document.querySelectorAll('input[name="signe"]').forEach((r) =>
-  r.addEventListener("change", () => ($("bloc-nom").hidden = r.value === "non" && r.checked)));
+const MIN = CONFIG.MIN_CARACTERES;
+function majCompteur() {
+  const n = $("message").value.trim().length;
+  $("nb-car").textContent = n;
+  $("reste-car").textContent = n >= MIN ? "✓ parfait" : `encore ${MIN - n} minimum`;
+  $("compteur").classList.toggle("ok", n >= MIN);
+}
+$("message").addEventListener("input", majCompteur);
+majCompteur();
 
 // Photo
 function choisirPhoto(f) {
@@ -80,11 +84,11 @@ function montrerErreur(t) {
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const message = $("message").value.trim();
-  const signe = document.querySelector('input[name="signe"]:checked').value === "oui";
-  const auteur = signe ? $("auteur").value.trim() : null;
+  const auteur = $("auteur").value.trim();
 
-  if (!message) return montrerErreur("Écris-lui au moins quelques mots 💕");
-  if (signe && !auteur) return montrerErreur("Indique ton prénom, ou choisis « Anonyme ».");
+  if (message.length < MIN)
+    return montrerErreur(`Ton message fait ${message.length} caractères : écris-lui au moins ${MIN} caractères, elle le mérite 💕`);
+  if (!auteur) return montrerErreur("Signe ton message avec ton prénom ✍️");
   if (estOuvert()) return afficher("ferme");
 
   const btn = $("envoyer");

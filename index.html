@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>25 mots pour ses 25 ans 💌</title>
-  <meta name="description" content="Laisse un message, signé ou anonyme, et une photo-souvenir pour ses 25 ans. Tout s'ouvre le 26 décembre à 00h00.">
+  <meta name="description" content="Laisse-lui un message et une photo-souvenir pour ses 25 ans. Tout s'ouvre le 26 décembre à 00h00.">
   <meta property="og:title" content="25 mots pour ses 25 ans 💌">
   <meta property="og:description" content="Laisse-lui un message et un souvenir. Tout s'ouvre le 26 décembre à 00h00.">
   <meta property="og:image" content="assets/photos/03.jpg">
@@ -19,7 +19,7 @@
   <header class="hero">
     <p class="surtitre">26 décembre · 00h00</p>
     <h1><span id="prenom">Marie</span> a <span class="age" id="age">25</span> ans</h1>
-    <p class="sous">25 messages, 25 souvenirs. Glisse-lui un mot — signé ou anonyme — et une photo qui te fait penser à elle. Tout restera scellé jusqu'au 26 décembre à 00h00.</p>
+    <p class="sous">25 messages, 25 souvenirs. Glisse-lui un mot doux et une photo qui te fait penser à elle. Tout restera scellé jusqu'au 26 décembre à 00h00.</p>
 
     <div class="polaroids" aria-hidden="true">
       <div class="polaroid" style="--r:-9deg;--y:18px"><img src="assets/photos/02.jpg" alt=""></div>
@@ -47,7 +47,7 @@
         <form id="form" novalidate>
           <label class="titre" for="message">Ton message</label>
           <textarea id="message" maxlength="4000" required placeholder="Joyeux anniversaire ! Je me souviens de…"></textarea>
-          <div class="compteur"><span id="nb-car">0</span> / 4000</div>
+          <div class="compteur" id="compteur"><span id="nb-car">0</span> caractères · <span id="reste-car">encore 100 minimum</span></div>
 
           <label class="titre">Une photo d'elle ou de vous <small>(facultatif)</small></label>
           <label class="depot" id="depot" for="photo">
@@ -66,14 +66,8 @@
             <input type="text" id="legende" maxlength="300" placeholder="Ce jour-là aux chutes, tu as glissé dans la pirogue…">
           </div>
 
-          <label class="titre">Signer ?</label>
-          <div class="signature" role="radiogroup">
-            <label class="choix"><input type="radio" name="signe" value="oui" checked><span>✍️ Je signe</span></label>
-            <label class="choix"><input type="radio" name="signe" value="non"><span>🎭 Anonyme</span></label>
-          </div>
-          <div id="bloc-nom">
-            <input type="text" id="auteur" maxlength="80" placeholder="Ton prénom ou ton surnom" aria-label="Ton prénom">
-          </div>
+          <label class="titre" for="auteur">✍️ Signé…</label>
+          <input type="text" id="auteur" maxlength="80" required placeholder="Ton prénom ou ton surnom">
 
           <div class="erreur" id="erreur" role="alert"></div>
           <button class="bouton" type="submit" id="envoyer">Glisser mon message 💌</button>
